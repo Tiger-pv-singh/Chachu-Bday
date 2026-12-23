@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chachu's Christmas GP — Dec 25</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=IBM+Plex+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dhl-yellow: #ffcc00;
+      --dhl-red: #d40511;
+      --f1-red: #e10600;
+      --f1-purple: #a855f7;
+      --pine: #14532d;
+      --pine-bright: #22c55e;
+      --paper: #f6f4ef;
+      --ink: #111317;
+      --asphalt: #12141a;
+      --asphalt-2: #191c24;
+      --asphalt-3: #222631;
+      --line: rgba(255, 255, 255, 0.1);
+      --muted: #9ca3af;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--asphalt);
+      color: #f3f4f6;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Top DHL + Checkered Masthead */
+    .masthead {
+      background: var(--dhl-yellow);
+      color: var(--dhl-red);
+      border-bottom: 4px solid var(--dhl-red);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .masthead-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .brand-bars {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 22px;
+    }
+
+    .brand-bars span {
+      display: block;
+      height: 3px;
+      background: var(--dhl-red);
+    }
+
+    .masthead-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .chip-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.4rem 0.65rem;
+      min-height: 36px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(17, 19, 23, 0.25);
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .chip-btn.active {
+      background: var(--ink);
+      color: var(--dhl-yellow);
+      border-color: var(--ink);
+    }
+
+    /* Layout Container */
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 2rem;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Hero: Race Program Cover */
+    .hero {
+      background: var(--asphalt-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-top-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.7rem 1.1rem;
+      background: var(--asphalt-3);
+      border-bottom: 1px solid var(--line);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .live-dot::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .hero-body {
+      padding: 1.5rem 1.15rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 740px) {
+      .hero-body {
+        grid-template-columns: 1fr;
+        padding: 1.25rem 1rem;
+        gap: 1.15rem;
+      }
+    }
+
+    .race-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--dhl-yellow);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.6rem, 9vw, 4.4rem);
+      font-weight: 800;
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 .accent-y { color: var(--dhl-yellow); }
+    .hero h1 .accent-r { color: #ff4747; }
+
+    .hero-copy {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 48ch;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Countdown strip */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      max-width: 360px;
+    }
+
+    .cd-cell {
+      background: var(--asphalt);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.55rem 0.4rem;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--dhl-yellow);
+    }
+
+    .cd-lbl {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* Authentic Paper DHL Waybill Card */
+    .waybill {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 1rem;
+      border: 2px solid #d6d3cd;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      position: relative;
+      transform: rotate(0.8deg);
+    }
+
+    @media (max-width: 740px) {
+      .waybill {
+        transform: none;
+      }
+    }
+
+    .wb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .wb-dhl {
+      background: var(--dhl-yellow);
+      color: var(--dhl-red);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      font-size: 1.25rem;
+      padding: 0.1rem 0.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .wb-service {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .wb-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      border-bottom: 1px dashed #a8a29e;
+      padding: 0.45rem 0;
+      font-size: 0.8rem;
+    }
+
+    .wb-lbl {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      color: #57534e;
+      display: block;
+    }
+
+    .wb-val {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .wb-barcode {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .wb-stamp {
+      position: absolute;
+      right: 12px;
+      bottom: 42px;
+      border: 2.5px solid var(--pine);
+      color: var(--pine);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.1rem 0.45rem;
+      letter-spacing: 0.06em;
+      transform: rotate(-11deg);
+      opacity: 0.88;
+      background: rgba(246, 244, 239, 0.85);
+    }
+
+    /* Grid for Interactive Sections */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 760px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--asphalt-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.2rem;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .panel-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .mono-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.5rem;
+      border-radius: 5px;
+      background: var(--asphalt-3);
+      color: var(--dhl-yellow);
+      border: 1px solid var(--line);
+    }
+
+    /* FEATURE 1: F1 Reaction Time Game */
+    .lights-gantry {
+      background: #0b0c10;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 0.75rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .pod {
+      background: #181b22;
+      border: 1.5px solid #2b303c;
+      border-radius: 8px;
+      padding: 0.4rem 0.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .lamp {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #231214;
+      border: 1px solid #3c1b20;
+    }
+
+    @media (max-width: 400px) {
+      .lamp { width: 20px; height: 20px; }
+      .lights-gantry { gap: 0.4rem; }
+    }
+
+    .pod.red .lamp-live {
+      background: #ff1e1e;
+      box-shadow: 0 0 16px #ff1e1e;
+      border-color: #fca5a5;
+    }
+
+    .reaction-pad {
+      width: 100%;
+      min-height: 84px;
+      border-radius: 12px;
+      border: 2px dashed rgba(255, 204, 0, 0.35);
+      background: var(--asphalt);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.75rem;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .reaction-pad.waiting {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .reaction-pad.go {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.18);
+    }
+
+    .reaction-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.7rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* FEATURE 2: F1 Broadcast Timing Tower */
+    .timing-tower {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .timing-row {
+      display: grid;
+      grid-template-columns: 28px 4px 1fr auto auto;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--asphalt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 0.15s ease;
+    }
+
+    .timing-row:hover, .timing-row.active {
+      border-color: var(--dhl-yellow);
+    }
+
+    .pos {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .team-bar {
+      height: 20px;
+      border-radius: 2px;
+    }
+
+    .driver-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tyre {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px solid;
+    }
+
+    .tyre-s { border-color: #ef4444; color: #ef4444; }
+    .tyre-m { border-color: #ffcc00; color: #ffcc00; }
+    .tyre-h { border-color: #e5e7eb; color: #e5e7eb; }
+
+    .lap-time {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .lap-time.purple {
+      color: #c084fc;
+      font-weight: 700;
+    }
+
+    .tower-note {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      background: var(--asphalt-3);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      border-left: 3px solid var(--dhl-yellow);
+    }
+
+    /* FEATURE 3: Interactive Slide-to-Open Parcel */
+    .parcel-box {
+      background: linear-gradient(135deg, #e5b800, #ffcc00);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 1.25rem 1.1rem;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #b89200;
+    }
+
+    /* Reusable Slide-to-Open Track (used for Intro Letter & Parcel) */
+    .slide-track {
+      position: relative;
+      height: 54px;
+      border-radius: 10px;
+      background: rgba(17, 19, 23, 0.16);
+      border: 2px dashed rgba(17, 19, 23, 0.35);
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-track.dark-track {
+      background: #1a1e28;
+      border: 1.5px solid rgba(255, 204, 0, 0.45);
+    }
+
+    .slide-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, var(--dhl-red), #ef4444);
+      pointer-events: none;
+    }
+
+    .slide-label {
+      position: relative;
+      z-index: 1;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      pointer-events: none;
+      padding-left: 44px;
+    }
+
+    .slide-track.dark-track .slide-label {
+      color: #f8fafc;
+    }
+
+    .slide-handle {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      bottom: 4px;
+      width: 52px;
+      border-radius: 8px;
+      background: var(--dhl-red);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      cursor: grab;
+      z-index: 2;
+      touch-action: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .slide-handle:active {
+      cursor: grabbing;
+    }
+
+    .slide-track.dark-track .slide-handle {
+      background: var(--dhl-yellow);
+      color: var(--ink);
+    }
+
+    .slide-track.unlocked {
+      border-style: solid;
+      border-color: var(--pine);
+      background: var(--pine);
+    }
+
+    .slide-track.unlocked .slide-label {
+      color: #fff;
+      padding-left: 0;
+    }
+
+    .slide-track.unlocked .slide-handle {
+      display: none;
+    }
+
+    .parcel-content {
+      display: none;
+      margin-top: 1rem;
+      background: var(--paper);
+      border-radius: 10px;
+      padding: 1.15rem;
+      border: 1.5px solid rgba(17, 19, 23, 0.15);
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .parcel-content.open {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Intro Letter Overlay */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(212, 5, 17, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(255, 204, 0, 0.14), transparent 50%),
+        #0c0e13;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+    }
+
+    .intro-overlay.dismissed {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .letter-envelope {
+      width: 100%;
+      max-width: 440px;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      border: 2px solid #d6d3cd;
+      position: relative;
+    }
+
+    .letter-top-band {
+      background: var(--dhl-yellow);
+      border-bottom: 4px solid var(--dhl-red);
+      padding: 0.9rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .letter-body {
+      padding: 1.5rem 1.25rem 1.35rem;
+    }
+
+    .letter-stamp {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.55rem;
+      border: 1.5px solid var(--dhl-red);
+      color: var(--dhl-red);
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+    }
+
+    .letter-body h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+      color: var(--ink);
+    }
+
+    .letter-body p {
+      font-size: 0.96rem;
+      color: #44403c;
+      margin-bottom: 1.25rem;
+    }
+
+    .letter-footer {
+      padding: 0 1.25rem 1.35rem;
+    }
+
+    .wrap {
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    body.locked .wrap {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+    }
+
+    .parcel-content h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      color: var(--dhl-red);
+      margin-bottom: 0.4rem;
+    }
+
+    .parcel-content p {
+      font-size: 0.95rem;
+      color: #292524;
+      margin-bottom: 0.75rem;
+    }
+
+    /* FEATURE 4: Pit Wall Guestbook / Birthday Wishes */
+    .wish-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    @media (max-width: 520px) {
+      .wish-form {
+        flex-direction: column;
+      }
+    }
+
+    .wish-input {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--asphalt);
+      color: #fff;
+      padding: 0.6rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .wish-input:focus {
+      outline: 2px solid var(--dhl-yellow);
+      border-color: transparent;
+    }
+
+    .btn-send {
+      min-height: 46px;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--dhl-yellow);
+      color: var(--ink);
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .wish-item {
+      background: var(--asphalt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Mobile Bottom Quick Bar */
+    .mobile-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(18, 20, 26, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 0.55rem 0.85rem calc(0.55rem + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      z-index: 35;
+    }
+
+    .dock-btn {
+      flex: 1;
+      max-width: 190px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--asphalt-3);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .dock-btn.primary {
+      background: var(--dhl-red);
+      border-color: var(--dhl-red);
+    }
+
+    .dock-btn.yellow {
+      background: var(--dhl-yellow);
+      color: var(--ink);
+      border-color: var(--dhl-yellow);
+    }
+
+    /* FEATURE 5: Pit Stop Tyre Change Mini-Game */
+    .pit-bay {
+      background: #0d0f14;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-rows: auto auto;
+      gap: 0.75rem;
+      align-items: center;
+      justify-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .tyre-btn {
+      width: 100%;
+      max-width: 112px;
+      min-height: 54px;
+      border-radius: 10px;
+      border: 2px solid #374151;
+      background: #1f2937;
+      color: #d1d5db;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tyre-btn:active { transform: scale(0.95); }
+
+    .tyre-btn.worn {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+    }
+
+    .tyre-btn.fresh {
+      border-color: var(--dhl-red);
+      background: rgba(212, 5, 17, 0.22);
+      color: #fff;
+    }
+
+    .pit-car-center {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pit-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* FEATURE 6: Birthday Candles & Xmas Lights */
+    .cake-stage {
+      background: #0d0f14;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem 0.75rem;
+      text-align: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .candle-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .flame {
+      width: 14px;
+      height: 20px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fff 0%, #ffcc00 45%, #ef4444 100%);
+      box-shadow: 0 0 14px #ffcc00, 0 0 24px rgba(239, 68, 68, 0.6);
+      margin-bottom: 3px;
+      animation: flicker 0.9s infinite alternate;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .candle-btn.out .flame {
+      opacity: 0;
+      transform: scale(0.3);
+      box-shadow: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scaleY(1) rotate(-2deg); }
+      100% { transform: scaleY(1.1) rotate(2deg); }
+    }
+
+    .wax {
+      width: 12px;
+      height: 36px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(45deg, var(--dhl-yellow), var(--dhl-yellow) 5px, var(--dhl-red) 5px, var(--dhl-red) 10px);
+    }
+
+    .cake-tier {
+      height: 38px;
+      max-width: 240px;
+      margin: 0 auto;
+      border-radius: 10px 10px 6px 6px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f8fafc 32%, #78350f 32%, #78350f 100%);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* FEATURE 7: Mini Quiz */
+    .quiz-q {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 0.75rem;
+      color: #f8fafc;
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--asphalt);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--pine-bright);
+      background: rgba(34, 197, 94, 0.18);
+      color: #fff;
+    }
+
+    .quiz-opt.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.18);
+    }
+  </style>
+</head>
+<body class="locked">
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Opening Letter Overlay -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Birthday Letter for Chachu">
+    <div class="letter-envelope">
+      <div class="letter-top-band">
+        <span class="wb-dhl">DHL</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; font-weight: 700; color: var(--ink);">
+          DEC 25 &bull; PRIORITY LETTER
+        </span>
+      </div>
+      <div class="letter-body">
+        <span class="letter-stamp">Special Delivery &bull; Christmas Day</span>
+        <h2>For Chachu</h2>
+        <p>
+          A special birthday &amp; Christmas package just arrived on the grid for you. Grab the tab below and slide it across to open your letter.
+        </p>
+      </div>
+      <div class="letter-footer">
+        <div class="slide-track dark-track" id="intro-slider">
+          <div class="slide-fill" id="intro-fill"></div>
+          <div class="slide-handle" id="intro-handle" aria-label="Slide right to open letter">&rarr;</div>
+          <span class="slide-label" id="intro-label">Slide to open letter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-mark">
+        <span class="brand-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>CHACHU GP &bull; DEC 25</span>
+      </div>
+      <div class="masthead-controls">
+        <button class="chip-btn" id="btn-replay-letter" title="Replay intro letter">Letter</button>
+        <button class="chip-btn" id="btn-sound" aria-pressed="false">Sound: Off</button>
+        <button class="chip-btn active" id="btn-snow" aria-pressed="true">Snow: On</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-top-strip">
+        <span class="live-dot">PRIORITY DISPATCH &bull; CHRISTMAS DAY EDITION</span>
+        <span>CIRCUIT: NORTH POLE EXPRESS &bull; LAP 1/1</span>
+      </div>
+
+      <div class="hero-body">
+        <div>
+          <div class="race-kicker">December 25 &bull; Birthday + Christmas</div>
+          <h1>
+            Happy Birthday,<br />
+            <span class="accent-y">Chachu!</span> &amp; Merry <span class="accent-r">Xmas</span>
+          </h1>
+          <p class="hero-copy">
+            Two huge celebrations on one date. Built for our favorite Formula 1 fan and DHL Express pro—hope your Christmas Day is fast, smooth, and full of good company.
+          </p>
+          <div class="countdown-grid" id="countdown">
+            <div class="cd-cell"><div class="cd-num" id="cd-d">00</div><div class="cd-lbl">Days</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-h">00</div><div class="cd-lbl">Hrs</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-m">00</div><div class="cd-lbl">Min</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-s">00</div><div class="cd-lbl">Sec</div></div>
+          </div>
+        </div>
+
+        <!-- Authentic DHL Waybill -->
+        <aside class="waybill" aria-label="Birthday Express Waybill">
+          <div class="wb-head">
+            <span class="wb-dhl">DHL</span>
+            <span class="wb-service">EXPRESS WORLDWIDE<br />DEC 25 PRIORITY</span>
+          </div>
+          <div class="wb-row">
+            <div><span class="wb-lbl">To</span><span class="wb-val">CHACHU</span></div>
+            <div><span class="wb-lbl">From</span><span class="wb-val">THE FAMILY</span></div>
+          </div>
+          <div class="wb-row">
+            <div><span class="wb-lbl">Contents</span><span class="wb-val">B'Day + Xmas Wishes</span></div>
+            <div><span class="wb-lbl">Grid Slot</span><span class="wb-val">P1 (Pole Position)</span></div>
+          </div>
+          <div class="wb-row" style="border-bottom: none;">
+            <div><span class="wb-lbl">Tracking</span><span class="wb-val">CHACHU-F1-2512</span></div>
+            <div><span class="wb-lbl">Status</span><span class="wb-val" style="color: #14532d;">OUT FOR DELIVERY</span></div>
+          </div>
+          <div class="wb-stamp">DELIVERED DEC 25</div>
+          <div class="wb-barcode" aria-hidden="true">
+            <svg width="210" height="32" viewBox="0 0 210 32" fill="#111317">
+              <rect x="0" y="0" width="4" height="32"/><rect x="7" y="0" width="2" height="32"/><rect x="12" y="0" width="6" height="32"/><rect x="21" y="0" width="2" height="32"/><rect x="26" y="0" width="4" height="32"/><rect x="34" y="0" width="2" height="32"/><rect x="39" y="0" width="7" height="32"/><rect x="49" y="0" width="3" height="32"/><rect x="55" y="0" width="2" height="32"/><rect x="61" y="0" width="5" height="32"/><rect x="69" y="0" width="2" height="32"/><rect x="75" y="0" width="4" height="32"/><rect x="82" y="0" width="6" height="32"/><rect x="91" y="0" width="2" height="32"/><rect x="97" y="0" width="3" height="32"/><rect x="103" y="0" width="5" height="32"/><rect x="112" y="0" width="2" height="32"/><rect x="117" y="0" width="6" height="32"/><rect x="126" y="0" width="3" height="32"/><rect x="133" y="0" width="2" height="32"/><rect x="139" y="0" width="5" height="32"/><rect x="148" y="0" width="3" height="32"/><rect x="155" y="0" width="6" height="32"/><rect x="164" y="0" width="2" height="32"/><rect x="170" y="0" width="4" height="32"/><rect x="178" y="0" width="2" height="32"/><rect x="184" y="0" width="6" height="32"/><rect x="193" y="0" width="3" height="32"/><rect x="200" y="0" width="4" height="32"/><rect x="207" y="0" width="3" height="32"/>
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Two Column Interactive Features -->
+    <section class="two-col">
+      <!-- Feature 1: Playable F1 Reaction Test -->
+      <article class="panel" id="reaction-section">
+        <div class="panel-head">
+          <h2 class="panel-title">F1 Lights Out Test</h2>
+          <span class="mono-tag" id="best-time-tag">BEST: --</span>
+        </div>
+
+        <div class="lights-gantry" id="gantry">
+          <div class="pod"><div class="lamp"></div><div class="lamp lamp-live"></div></div>
+          <div class="pod"><div class="lamp"></div><div class="lamp lamp-live"></div></div>
+          <div class="pod"><div class="lamp"></div><div class="lamp lamp-live"></div></div>
+          <div class="pod"><div class="lamp"></div><div class="lamp lamp-live"></div></div>
+          <div class="pod"><div class="lamp"></div><div class="lamp lamp-live"></div></div>
+        </div>
+
+        <button class="reaction-pad" id="reaction-pad">
+          <span id="pad-main">Tap to Start Race</span>
+          <span id="pad-sub" style="font-size: 0.78rem; color: var(--muted); font-weight: 500;">
+            Wait for all 5 red lights to go out, then tap fast
+          </span>
+        </button>
+
+        <div class="reaction-meta">
+          <span id="last-result">Last: --</span>
+          <span>F1 Avg: ~220 ms</span>
+        </div>
+      </article>
+
+      <!-- Feature 2: F1 Broadcast Timing Tower -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Christmas GP Timing</h2>
+          <span class="mono-tag">TAP ROW</span>
+        </div>
+
+        <div class="timing-tower" id="timing-tower">
+          <div class="timing-row active" data-note="Chachu takes P1 on home turf — unbeaten on Christmas Day!">
+            <span class="pos">1</span>
+            <span class="team-bar" style="background: var(--dhl-yellow);"></span>
+            <span class="driver-name">CHACHU</span>
+            <span class="tyre tyre-s">S</span>
+            <span class="lap-time purple">1:25.120</span>
+          </div>
+          <div class="timing-row" data-note="Santa's sleigh had strong straight-line speed but lost time in chimney corners.">
+            <span class="pos">2</span>
+            <span class="team-bar" style="background: #ef4444;"></span>
+            <span class="driver-name">SANTA</span>
+            <span class="tyre tyre-m">M</span>
+            <span class="lap-time">+1.250</span>
+          </div>
+          <div class="timing-row" data-note="DHL Express — delivering F1 freight & birthday cheer worldwide on time.">
+            <span class="pos">3</span>
+            <span class="team-bar" style="background: var(--dhl-red);"></span>
+            <span class="driver-name">DHL EXP</span>
+            <span class="tyre tyre-s">S</span>
+            <span class="lap-time">+2.040</span>
+          </div>
+          <div class="timing-row" data-note="Team Cake & Hot Cocoa running a reliable one-stop strategy.">
+            <span class="pos">4</span>
+            <span class="team-bar" style="background: var(--pine-bright);"></span>
+            <span class="driver-name">CAKE GP</span>
+            <span class="tyre tyre-h">H</span>
+            <span class="lap-time">+4.880</span>
+          </div>
+        </div>
+
+        <div class="tower-note" id="tower-note">
+          Chachu takes P1 on home turf — unbeaten on Christmas Day!
+        </div>
+      </article>
+    </section>
+
+    <!-- Feature 3 & 4: Parcel Unbox + Pit Wall Wishes -->
+    <section class="two-col">
+      <article class="panel" id="parcel-section">
+        <div class="panel-head">
+          <h2 class="panel-title">Birthday Parcel</h2>
+          <span class="mono-tag">DEC 25</span>
+        </div>
+
+        <div class="parcel-box">
+          <div class="slide-track" id="parcel-slider">
+            <div class="slide-fill" id="parcel-fill"></div>
+            <div class="slide-handle" id="parcel-handle" aria-label="Slide right to open parcel">&rarr;</div>
+            <span class="slide-label" id="parcel-label">Slide right to rip &amp; open</span>
+          </div>
+
+          <div class="parcel-content" id="parcel-content">
+            <h3>Happy Birthday, Chachu!</h3>
+            <p>
+              Wishing you a brilliant birthday and a joyful Christmas Day! Thank you for always being awesome—may the year ahead bring you great health, good laughs, and smooth laps on every road.
+            </p>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; font-weight: 700; color: #14532d;">
+              SIGNED: YOUR FAMILY &bull; CHRISTMAS DAY
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Pit Wall Wishes</h2>
+          <span class="mono-tag" id="wish-count">2 NOTES</span>
+        </div>
+
+        <form class="wish-form" id="wish-form">
+          <input class="wish-input" id="wish-input" type="text" maxlength="100" placeholder="Add a birthday note for Chachu..." required />
+          <button class="btn-send" type="submit">Post</button>
+        </form>
+
+        <div class="wish-list" id="wish-list"></div>
+      </article>
+    </section>
+
+    <!-- Feature 5 & 6: Pit Stop Tyre Change + Birthday Candles -->
+    <section class="two-col">
+      <article class="panel" id="pitstop-section">
+        <div class="panel-head">
+          <h2 class="panel-title">Pit Stop Crew Challenge</h2>
+          <span class="mono-tag" id="pit-best-tag">BEST: --</span>
+        </div>
+
+        <div class="pit-bay">
+          <button class="tyre-btn" data-wheel="FL" id="wheel-FL"><span>FL</span><span style="font-size:0.65rem;opacity:0.75;">READY</span></button>
+          <div class="pit-car-center" aria-hidden="true">
+            <svg width="56" height="118" viewBox="0 0 56 118" fill="none">
+              <rect x="14" y="4" width="28" height="10" rx="2" fill="#D40511"/>
+              <path d="M22 14 L34 14 L38 45 L40 85 L34 106 L22 106 L16 85 L18 45 Z" fill="#FFCC00"/>
+              <ellipse cx="28" cy="58" rx="6" ry="12" fill="#111827"/>
+              <rect x="16" y="106" width="24" height="8" rx="2" fill="#D40511"/>
+            </svg>
+          </div>
+          <button class="tyre-btn" data-wheel="FR" id="wheel-FR"><span>FR</span><span style="font-size:0.65rem;opacity:0.75;">READY</span></button>
+          <button class="tyre-btn" data-wheel="RL" id="wheel-RL"><span>RL</span><span style="font-size:0.65rem;opacity:0.75;">READY</span></button>
+          <button class="tyre-btn" data-wheel="RR" id="wheel-RR"><span>RR</span><span style="font-size:0.65rem;opacity:0.75;">READY</span></button>
+        </div>
+
+        <div class="pit-controls">
+          <button class="btn-send" id="btn-start-pit">Box, Box! Start Pit Stop</button>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; color: var(--muted);" id="pit-status">
+            Swap all 4 tyres to Softs
+          </span>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Birthday Candles</h2>
+          <span class="mono-tag" id="candles-tag">5 LIT</span>
+        </div>
+
+        <div class="cake-stage">
+          <div class="candles-row" id="candles-row">
+            <button class="candle-btn" aria-label="Blow out candle 1"><span class="flame"></span><span class="wax"></span></button>
+            <button class="candle-btn" aria-label="Blow out candle 2"><span class="flame"></span><span class="wax"></span></button>
+            <button class="candle-btn" aria-label="Blow out candle 3"><span class="flame"></span><span class="wax"></span></button>
+            <button class="candle-btn" aria-label="Blow out candle 4"><span class="flame"></span><span class="wax"></span></button>
+            <button class="candle-btn" aria-label="Blow out candle 5"><span class="flame"></span><span class="wax"></span></button>
+          </div>
+          <div class="cake-tier"></div>
+        </div>
+
+        <div class="pit-controls">
+          <button class="btn-send" id="btn-blow-all">Make a Wish (Blow All)</button>
+          <button class="chip-btn active" id="btn-relight" style="background: var(--asphalt-3); color: #fff; border-color: var(--line);">Relight</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Feature 7: Christmas GP Quick Trivia -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Christmas GP Trivia</h2>
+        <span class="mono-tag" id="quiz-score">SCORE: 0 / 3</span>
+      </div>
+      <div id="quiz-box">
+        <div class="quiz-q" id="quiz-q"></div>
+        <div class="quiz-opts" id="quiz-opts"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile-friendly Thumb Action Bar -->
+  <nav class="mobile-dock" aria-label="Quick actions">
+    <button class="dock-btn primary" id="dock-confetti">Pop Confetti</button>
+    <button class="dock-btn yellow" id="dock-unbox">Open Parcel</button>
+    <button class="dock-btn" id="dock-race">Race Lights</button>
+  </nav>
+
+  <script>
+    // --- Web Audio Synth (clean beeps, only after user enables Sound) ---
+    let soundOn = false;
+    let audioCtx = null;
+
+    function beep(freq, duration = 0.08, type = 'sine') {
+      if (!soundOn) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    const btnSound = document.getElementById('btn-sound');
+    btnSound.addEventListener('click', () => {
+      soundOn = !soundOn;
+      btnSound.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+      btnSound.classList.toggle('active', soundOn);
+      btnSound.setAttribute('aria-pressed', String(soundOn));
+      if (soundOn) beep(660, 0.07);
+    });
+
+    // --- Snow + Confetti Canvas ---
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    let snowOn = true;
+    const flakes = Array.from({ length: 48 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.2 + 1,
+      vy: Math.random() * 0.9 + 0.35,
+      vx: (Math.random() - 0.5) * 0.5,
+      a: Math.random() * 0.45 + 0.2,
+    }));
+
+    const confetti = [];
+    const palette = ['#ffcc00', '#d40511', '#22c55e', '#ffffff'];
+
+    function burstConfetti(count = 85) {
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: h * 0.4,
+          vx: (Math.random() - 0.5) * 12,
+          vy: Math.random() * -11 - 2,
+          sz: Math.random() * 7 + 4,
+          color: palette[i % palette.length],
+          rot: Math.random() * 6,
+          vr: (Math.random() - 0.5) * 0.25,
+          life: 140,
+        });
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      if (snowOn) {
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+          ctx.fill();
+        }
+      }
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.28;
+        c.rot += c.vr;
+        c.life--;
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.fillStyle = c.color;
+        ctx.globalAlpha = Math.max(0, c.life / 40);
+        ctx.fillRect(-c.sz / 2, -c.sz / 2, c.sz, c.sz * 0.6);
+        ctx.restore();
+        if (c.life <= 0 || c.y > h + 20) confetti.splice(i, 1);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    const btnSnow = document.getElementById('btn-snow');
+    btnSnow.addEventListener('click', () => {
+      snowOn = !snowOn;
+      btnSnow.textContent = snowOn ? 'Snow: On' : 'Snow: Off';
+      btnSnow.classList.toggle('active', snowOn);
+      btnSnow.setAttribute('aria-pressed', String(snowOn));
+    });
+
+    // --- Live Christmas Day (Dec 25) Countdown ---
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 11, 25, 0, 0, 0);
+      const isDec25 = now.getMonth() === 11 && now.getDate() === 25;
+      if (now > target && !isDec25) {
+        target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
+      }
+      const diff = Math.max(0, target - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // --- F1 Reaction Time Mini-Game ---
+    const pods = Array.from(document.querySelectorAll('#gantry .pod'));
+    const pad = document.getElementById('reaction-pad');
+    const padMain = document.getElementById('pad-main');
+    const padSub = document.getElementById('pad-sub');
+    const bestTag = document.getElementById('best-time-tag');
+    const lastResult = document.getElementById('last-result');
+
+    let bestMs = localStorage.getItem('chachu_f1_best') ? Number(localStorage.getItem('chachu_f1_best')) : null;
+    if (bestMs) bestTag.textContent = `BEST: ${bestMs} ms`;
+
+    let state = 'idle'; // idle | lights | ready | go
+    let timers = [];
+    let goTimestamp = 0;
+
+    function clearTimers() {
+      timers.forEach(clearTimeout);
+      timers = [];
+    }
+
+    function startReactionGame() {
+      clearTimers();
+      state = 'lights';
+      pods.forEach(p => p.classList.remove('red'));
+      pad.className = 'reaction-pad waiting';
+      padMain.textContent = 'Hold steady...';
+      padSub.textContent = 'Wait for the lights to go OUT';
+
+      pods.forEach((pod, i) => {
+        timers.push(setTimeout(() => {
+          pod.classList.add('red');
+          beep(440, 0.08);
+        }, (i + 1) * 480));
+      });
+
+      const randomWait = 5 * 480 + 700 + Math.random() * 1600;
+      timers.push(setTimeout(() => {
+        pods.forEach(p => p.classList.remove('red'));
+        state = 'go';
+        goTimestamp = performance.now();
+        pad.className = 'reaction-pad go';
+        padMain.textContent = 'LIGHTS OUT — TAP NOW!';
+        padSub.textContent = 'Go! Go! Go!';
+        beep(880, 0.16, 'triangle');
+      }, randomWait));
+    }
+
+    pad.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (state === 'idle') {
+        startReactionGame();
+      } else if (state === 'lights') {
+        clearTimers();
+        pods.forEach(p => p.classList.remove('red'));
+        state = 'idle';
+        pad.className = 'reaction-pad';
+        padMain.textContent = 'Jump Start! (+5s Penalty)';
+        padSub.textContent = 'Tap to try again';
+        beep(200, 0.18, 'sawtooth');
+      } else if (state === 'go') {
+        const ms = Math.round(performance.now() - goTimestamp);
+        state = 'idle';
+        pad.className = 'reaction-pad';
+        const verdict = ms < 210 ? 'Pole Position pace!' : ms < 280 ? 'Podium reaction!' : 'Solid launch — tap to beat it!';
+        padMain.textContent = `${ms} ms`;
+        padSub.textContent = verdict;
+        lastResult.textContent = `Last: ${ms} ms`;
+        if (!bestMs || ms < bestMs) {
+          bestMs = ms;
+          localStorage.setItem('chachu_f1_best', String(bestMs));
+          bestTag.textContent = `BEST: ${bestMs} ms`;
+          burstConfetti(70);
+        }
+      }
+    });
+
+    // --- F1 Timing Tower ---
+    const towerNote = document.getElementById('tower-note');
+    document.querySelectorAll('.timing-row').forEach(row => {
+      row.addEventListener('click', () => {
+        document.querySelectorAll('.timing-row').forEach(r => r.classList.remove('active'));
+        row.classList.add('active');
+        towerNote.textContent = row.dataset.note;
+      });
+    });
+
+    // --- Reusable Grab & Slide-to-Open Helper (Touch + Mouse) ---
+    function initSlideToOpen({ track, handle, fill, label, unlockedText, onUnlock }) {
+      let dragging = false;
+      let startX = 0;
+      let maxSlide = 0;
+      let currentX = 0;
+      let isUnlocked = false;
+
+      function setPos(px, animate) {
+        handle.style.transition = animate ? 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        fill.style.transition = animate ? 'width 0.25s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        handle.style.transform = `translateX(${px}px)`;
+        const pct = maxSlide > 0 ? Math.min(100, Math.round(((px + handle.offsetWidth) / track.clientWidth) * 100)) : 0;
+        fill.style.width = `${px > 2 ? pct : 0}%`;
+      }
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (isUnlocked) return;
+        e.preventDefault();
+        dragging = true;
+        maxSlide = track.clientWidth - handle.offsetWidth - 8;
+        startX = e.clientX - currentX;
+        handle.setPointerCapture(e.pointerId);
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging || isUnlocked) return;
+        currentX = Math.max(0, Math.min(maxSlide, e.clientX - startX));
+        setPos(currentX, false);
+      });
+
+      function endDrag() {
+        if (!dragging || isUnlocked) return;
+        dragging = false;
+        if (maxSlide > 0 && currentX >= maxSlide * 0.78) {
+          isUnlocked = true;
+          currentX = maxSlide;
+          setPos(maxSlide, true);
+          track.classList.add('unlocked');
+          label.textContent = unlockedText;
+          onUnlock();
+        } else {
+          currentX = 0;
+          setPos(0, true);
+        }
+      }
+
+      handle.addEventListener('pointerup', endDrag);
+      handle.addEventListener('pointercancel', endDrag);
+
+      return {
+        reset() {
+          isUnlocked = false;
+          currentX = 0;
+          track.classList.remove('unlocked');
+          setPos(0, false);
+        }
+      };
+    }
+
+    // --- Intro Letter Slide-to-Open ---
+    const introOverlay = document.getElementById('intro-overlay');
+    const introLabel = document.getElementById('intro-label');
+    const introCtrl = initSlideToOpen({
+      track: document.getElementById('intro-slider'),
+      handle: document.getElementById('intro-handle'),
+      fill: document.getElementById('intro-fill'),
+      label: introLabel,
+      unlockedText: 'OPENED — WELCOME!',
+      onUnlock: () => {
+        beep(880, 0.14, 'triangle');
+        setTimeout(() => {
+          introOverlay.classList.add('dismissed');
+          document.body.classList.remove('locked');
+          burstConfetti(110);
+        }, 220);
+      }
+    });
+
+    document.getElementById('btn-replay-letter').addEventListener('click', () => {
+      introCtrl.reset();
+      introLabel.textContent = 'Slide to open letter';
+      document.body.classList.add('locked');
+      introOverlay.classList.remove('dismissed');
+    });
+
+    // --- Parcel Slide-to-Open ---
+    const parcelContent = document.getElementById('parcel-content');
+    initSlideToOpen({
+      track: document.getElementById('parcel-slider'),
+      handle: document.getElementById('parcel-handle'),
+      fill: document.getElementById('parcel-fill'),
+      label: document.getElementById('parcel-label'),
+      unlockedText: 'PARCEL OPENED — HAPPY BIRTHDAY!',
+      onUnlock: () => {
+        parcelContent.classList.add('open');
+        burstConfetti(95);
+        beep(784, 0.12);
+      }
+    });
+
+    // --- Pit Wall Wishes (saved locally) ---
+    const defaultWishes = [
+      'Happy Birthday Chachu! Have the best Christmas Day!',
+      'P1 wishes from the whole crew — enjoy your day!'
+    ];
+    let wishes = JSON.parse(localStorage.getItem('chachu_wishes') || 'null') || defaultWishes;
+    const wishList = document.getElementById('wish-list');
+    const wishCount = document.getElementById('wish-count');
+
+    function renderWishes() {
+      wishList.innerHTML = '';
+      wishes.forEach((txt) => {
+        const div = document.createElement('div');
+        div.className = 'wish-item';
+        div.textContent = txt;
+        wishList.appendChild(div);
+      });
+      wishCount.textContent = `${wishes.length} NOTE${wishes.length === 1 ? '' : 'S'}`;
+    }
+    renderWishes();
+
+    document.getElementById('wish-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('wish-input');
+      const val = input.value.trim();
+      if (!val) return;
+      wishes.unshift(val);
+      localStorage.setItem('chachu_wishes', JSON.stringify(wishes));
+      input.value = '';
+      renderWishes();
+      burstConfetti(45);
+    });
+
+    // --- Mobile Bottom Dock Actions ---
+    document.getElementById('dock-confetti').addEventListener('click', () => burstConfetti(100));
+    document.getElementById('dock-unbox').addEventListener('click', () => {
+      document.getElementById('parcel-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('dock-race').addEventListener('click', () => {
+      document.getElementById('reaction-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (state === 'idle') startReactionGame();
+    });
+
+    // --- FEATURE 5: Pit Stop Tyre Change Mini-Game ---
+    const wheelBtns = Array.from(document.querySelectorAll('.tyre-btn'));
+    const btnStartPit = document.getElementById('btn-start-pit');
+    const pitStatus = document.getElementById('pit-status');
+    const pitBestTag = document.getElementById('pit-best-tag');
+
+    let bestPit = localStorage.getItem('chachu_pit_best') ? Number(localStorage.getItem('chachu_pit_best')) : null;
+    if (bestPit) pitBestTag.textContent = `BEST: ${bestPit.toFixed(2)}s`;
+
+    let pitActive = false;
+    let pitStart = 0;
+    let swappedCount = 0;
+
+    btnStartPit.addEventListener('click', () => {
+      pitActive = true;
+      swappedCount = 0;
+      pitStart = performance.now();
+      pitStatus.textContent = 'TAP ALL 4 TYRES!';
+      wheelBtns.forEach(b => {
+        b.classList.remove('fresh');
+        b.classList.add('worn');
+        b.querySelector('span:last-child').textContent = 'SWAP!';
+      });
+      beep(520, 0.08);
+    });
+
+    wheelBtns.forEach(btn => {
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (!pitActive || btn.classList.contains('fresh')) return;
+        btn.classList.remove('worn');
+        btn.classList.add('fresh');
+        btn.querySelector('span:last-child').textContent = 'SOFT OK';
+        swappedCount++;
+        beep(660 + swappedCount * 80, 0.06);
+
+        if (swappedCount === 4) {
+          pitActive = false;
+          const elapsed = (performance.now() - pitStart) / 1000;
+          const rating = elapsed < 2.2 ? 'World Record Pit Crew!' : elapsed < 3.5 ? 'Clean Podium Stop!' : 'Box complete!';
+          pitStatus.textContent = `${elapsed.toFixed(2)}s — ${rating}`;
+          if (!bestPit || elapsed < bestPit) {
+            bestPit = elapsed;
+            localStorage.setItem('chachu_pit_best', String(bestPit));
+            pitBestTag.textContent = `BEST: ${bestPit.toFixed(2)}s`;
+            burstConfetti(80);
+          }
+        }
+      });
+    });
+
+    // --- FEATURE 6: Birthday Candles ---
+    const candleBtns = Array.from(document.querySelectorAll('.candle-btn'));
+    const candlesTag = document.getElementById('candles-tag');
+
+    function updateCandlesCount() {
+      const lit = candleBtns.filter(c => !c.classList.contains('out')).length;
+      candlesTag.textContent = lit === 0 ? 'WISH MADE!' : `${lit} LIT`;
+      if (lit === 0) {
+        burstConfetti(90);
+        beep(880, 0.14, 'triangle');
+      }
+    }
+
+    candleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!btn.classList.contains('out')) {
+          btn.classList.add('out');
+          beep(400, 0.05);
+          updateCandlesCount();
+        }
+      });
+    });
+
+    document.getElementById('btn-blow-all').addEventListener('click', () => {
+      candleBtns.forEach(c => c.classList.add('out'));
+      updateCandlesCount();
+    });
+
+    document.getElementById('btn-relight').addEventListener('click', () => {
+      candleBtns.forEach(c => c.classList.remove('out'));
+      candlesTag.textContent = '5 LIT';
+    });
+
+    // --- FEATURE 7: Christmas GP Trivia ---
+    const quizData = [
+      {
+        q: '1. Which logistics giant has been Formula 1\'s Official Logistics Partner since 2004?',
+        opts: ['DHL Express', 'North Pole Air', 'Pit Lane Cargo'],
+        ans: 0
+      },
+      {
+        q: '2. In F1, what does it mean when all 5 red starting lights go out?',
+        opts: ['Safety Car deployed', 'Race starts — Go!', 'Pit lane closed'],
+        ans: 1
+      },
+      {
+        q: '3. What makes December 25th the ultimate Pole Position day?',
+        opts: ['Winter testing only', 'Chachu\'s Birthday + Christmas Day!', 'Pre-season launch'],
+        ans: 2 > 1 ? 1 : 0
+      }
+    ];
+    let qIdx = 0;
+    let qScore = 0;
+    const quizQ = document.getElementById('quiz-q');
+    const quizOpts = document.getElementById('quiz-opts');
+    const quizScoreEl = document.getElementById('quiz-score');
+
+    function renderQuiz() {
+      if (qIdx >= quizData.length) {
+        quizQ.textContent = `Checkered Flag! You scored ${qScore} / ${quizData.length} — Happy Birthday, Chachu!`;
+        quizOpts.innerHTML = '';
+        const again = document.createElement('button');
+        again.className = 'btn-send';
+        again.textContent = 'Play Trivia Again';
+        again.onclick = () => { qIdx = 0; qScore = 0; quizScoreEl.textContent = 'SCORE: 0 / 3'; renderQuiz(); };
+        quizOpts.appendChild(again);
+        burstConfetti(70);
+        return;
+      }
+
+      const item = quizData[qIdx];
+      quizQ.textContent = item.q;
+      quizOpts.innerHTML = '';
+      item.opts.forEach((optText, i) => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = optText;
+        b.onclick = () => {
+          Array.from(quizOpts.children).forEach(el => el.disabled = true);
+          if (i === item.ans) {
+            b.classList.add('correct');
+            qScore++;
+            quizScoreEl.textContent = `SCORE: ${qScore} / ${quizData.length}`;
+            beep(784, 0.08);
+          } else {
+            b.classList.add('wrong');
+            quizOpts.children[item.ans].classList.add('correct');
+            beep(240, 0.12);
+          }
+          setTimeout(() => { qIdx++; renderQuiz(); }, 950);
+        };
+        quizOpts.appendChild(b);
+      });
+    }
+    renderQuiz();
+  </script>
+</body>
+</html>
